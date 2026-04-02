@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Header from '@/components/Header';
 import Sidebar from '@/components/Sidebar';
 import TabNav from '@/components/TabNav';
@@ -16,6 +16,11 @@ import { useStore } from '@/lib/store';
 
 export default function Home() {
   const { activeTab } = useStore();
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   // Handle Google Calendar OAuth callback token from URL hash
   useEffect(() => {
@@ -30,6 +35,17 @@ export default function Home() {
       }
     }
   }, []);
+
+  if (!hydrated) {
+    return (
+      <div className="h-screen flex items-center justify-center bg-[#FAFAFA]">
+        <div className="text-center">
+          <h1 className="font-display text-2xl font-semibold text-neutral-900 tracking-tight">Paperfold Co.</h1>
+          <p className="text-sm text-neutral-400 mt-2">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="h-screen flex flex-col bg-[#FAFAFA]">
